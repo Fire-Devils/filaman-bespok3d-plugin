@@ -31,6 +31,11 @@
         "name": "FILAMAN_SERVER",
         "description": "Base URL of the FilaMan backend, e.g. http://192.168.1.50:8000",
         "required": true
+      },
+      {
+        "name": "FILAMAN_API_KEY",
+        "description": "FilaMan API key (uak.<id>.<secret>) from FilaMan Admin -> user settings -> API Keys. Not the Device tokens.",
+        "required": true
       }
     ]
   },
@@ -40,7 +45,17 @@
       "label": "FilaMan server address",
       "type": "url",
       "placeholder": "http://192.168.1.50:8000",
-      "hint": "The base address of your FilaMan backend, protocol included. Additional options (api_key, sync_rate, filament sensor mapping, ...) can be added to the generated filaman.cfg afterwards, see the plugin README.",
+      "hint": "The base address of your FilaMan backend, protocol included. Additional options (sync_rate, filament sensor mapping, ...) can be added to the generated filaman.cfg afterwards, see the plugin README.",
+      "required": true,
+      "userEditable": true,
+      "scope": "global"
+    },
+    {
+      "key": "FILAMAN_API_KEY",
+      "label": "FilaMan API key",
+      "type": "text",
+      "placeholder": "uak.1.xxxxxxxxxxxxxxxxxxxxx",
+      "hint": "Issued by FilaMan under Admin -> user settings -> API Keys. The Device tokens shown there are a different credential and will not work here.",
       "required": true,
       "userEditable": true,
       "scope": "global"

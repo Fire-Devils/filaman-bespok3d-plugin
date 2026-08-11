@@ -15,12 +15,14 @@ an NFC/RFID-based filament tracking system. Packaged as a [Bespok3d](https://bes
 
 ## Configuration
 
-Installing this plugin asks for one required value, the FilaMan server address, and writes it into
+Installing this plugin asks for two required values, the FilaMan server address and your FilaMan
+API key (see [Where to get the API key](#where-to-get-the-api-key)), and writes them into
 Moonraker's config as:
 
 ```ini
 [filaman]
 server: http://192.168.1.50:8000
+api_key: uak.1.xxxxxxxxxxxxxxxxxxxxx
 ```
 
 Everything else has a working default. To change it, edit the generated `filaman.cfg` (or add the
