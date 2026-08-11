@@ -1,0 +1,8 @@
+dist/
+node_modules/
+*.b3
+index.json
+index.json.sig
+.DS_Store
+__pycache__/
+*.pyc

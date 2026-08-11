@@ -1,0 +1,35 @@
+name: build-and-release
+
+# Builds the filaman plugin into a signed-or-unsigned .b3 package via the reusable
+# Bespok3d/b3-builder Action, assembles this repo's own index.json (so the list can be
+# added manually in the Bespok3d desktop app), and cuts a GitHub release with the .b3
+# plus docs as assets. No signing key and no main-index registration: this repo is
+# independent of the Bespok3d org and is not (yet) part of the official catalog.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'filaman/manifest.json'
+      - 'filaman/files/**'
+      - 'filaman/doc/**'
+      - 'filaman/tests/**'
+      - .github/workflows/release.yml
+  workflow_dispatch:
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: Bespok3d/b3-builder@26fb95f64257092671b5a36813e81d5b000c616c  # main @ 2026-08-10
+        with:
+          unit: repo
+          atom-repo: ${{ github.repository }}
+          list-name: FilaMan
+          list-publisher: Fire-Devils
+          bake: 'false'

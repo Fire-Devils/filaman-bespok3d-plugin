@@ -1,0 +1,74 @@
+{
+  "name": "filaman",
+  "title": "FilaMan",
+  "version": "0.1.0",
+  "author": "Fire-Devils",
+  "min_daemon_version": "0.10.1",
+  "description": "Native Moonraker integration for FilaMan, an NFC/RFID-based filament tracking system. Tracks the active spool per extruder, converts extruded filament length to grams using the spool's material density, and reports consumption to the FilaMan backend after every print. Watches Klipper filament sensors to release a spool on runout, and restores spool assignments on Moonraker restart. Exposes a Spoolman-compatible endpoint/notification alias so existing spool-aware UIs and macros keep working unchanged.",
+  "tagline": "NFC-tracked filament spools and automatic consumption logging via the FilaMan backend.",
+  "category": "filament",
+  "channel": "stable",
+  "printer_specific": false,
+  "source": "https://github.com/Fire-Devils/filaman-bespok3d-plugin",
+  "homepage": "https://github.com/Fire-Devils/FilaMan-Moonraker-Komponente",
+  "changelog": "doc/CHANGELOG.md",
+  "published_at": "2026-08-11",
+  "updated_at": "2026-08-11",
+  "publisher": "PLACEHOLDER",
+  "provides": [
+    {
+      "service": "filaman-service"
+    }
+  ],
+  "require": [],
+  "conflicts": [],
+  "requires": {
+    "capabilities": [
+      "klipper-generic"
+    ],
+    "variables": [
+      {
+        "name": "FILAMAN_SERVER",
+        "description": "Base URL of the FilaMan backend, e.g. http://192.168.1.50:8000",
+        "required": true
+      }
+    ]
+  },
+  "config": [
+    {
+      "key": "FILAMAN_SERVER",
+      "label": "FilaMan server address",
+      "type": "url",
+      "placeholder": "http://192.168.1.50:8000",
+      "hint": "The base address of your FilaMan backend, protocol included. Additional options (api_key, sync_rate, filament sensor mapping, ...) can be added to the generated filaman.cfg afterwards, see the plugin README.",
+      "required": true,
+      "userEditable": true,
+      "scope": "global"
+    }
+  ],
+  "permissions": [
+    "moonraker-component",
+    "moonraker-config",
+    "restart"
+  ],
+  "install": {
+    "place": [
+      {
+        "class": "moonraker-component",
+        "src": "files/moonraker/filaman.py"
+      },
+      {
+        "class": "moonraker-config",
+        "src": "files/cfg/moonraker/filaman.cfg.tmpl",
+        "name": "filaman.cfg",
+        "render": true
+      }
+    ],
+    "restart": [
+      "moonraker"
+    ]
+  },
+  "conflict_resolutions": [],
+  "files": [],
+  "license": "https://github.com/Fire-Devils/filaman-bespok3d-plugin/blob/main/filaman/doc/LICENSE"
+}
