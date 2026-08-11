@@ -1,2 +1,36 @@
 [filaman]
 server: $FILAMAN_SERVER
+
+### Additional optional settings - uncomment and adjust as needed. The sync_rate is in
+### seconds, default_density_g_cm3 is in g/cm3, default_diameter_mm is in mm, and
+### repush_delay is in seconds.
+
+### ---------------------------------------------------------
+### Get your API key from the FilaMan web interface (User Settings -> API Key)
+
+#api_key: uak.3.xxxxxxxxxxxxxxxxxxxxx
+
+### ---------------------------------------------------------
+
+### ---------------------------------------------------------
+### Sync rate in seconds how often send filament usage data to the FilaMan server. Default is 5 seconds.
+
+#sync_rate: 5
+
+### ---------------------------------------------------------
+
+### ---------------------------------------------------------
+### Default values for filament properties
+
+#default_density_g_cm3: 1.24
+#default_diameter_mm: 1.75
+
+### ---------------------------------------------------------
+
+### ---------------------------------------------------------
+### delay when moonraker send the set filaments to the printer after boot.
+### if your printer shows the filament as "unknown" after boot, you can try to increase this value.
+
+#repush_delay: 20
+
+### ---------------------------------------------------------
