@@ -15,32 +15,33 @@ an NFC/RFID-based filament tracking system. Packaged as a [Bespok3d](https://bes
 
 ## Configuration
 
-Installing this plugin asks for two required values, the FilaMan server address and your FilaMan
-API key (see [Where to get the API key](#where-to-get-the-api-key)), and writes them into
-Moonraker's config as:
+All options below (except `filament_sensors`) are asked for in the Bespok3d installer, pre-filled
+with their working defaults - you only need to change what you want different, and can leave the
+rest alone. Bespok3d writes the result into Moonraker's config as:
 
 ```ini
 [filaman]
 server: http://192.168.1.50:8000
 api_key: uak.1.xxxxxxxxxxxxxxxxxxxxx
-```
-
-Everything else has a working default. To change it, edit the generated `filaman.cfg` (or add the
-`[filaman]` section directly to `moonraker.conf`) and restart Moonraker:
-
-```ini
-[filaman]
-server: http://192.168.1.50:8000
-api_key: uak.123.xxxxxxxxxxxxxxxxxxxxx
 sync_rate: 5
 default_density_g_cm3: 1.24
 default_diameter_mm: 1.75
+track_filament_sensors: true
+clear_spool_on_runout: true
+runout_debounce: 1.0
+respond_to_filament_requests: true
+repush_on_startup: true
+repush_delay: 10.0
 ```
+
+To change a value later, use the plugin's settings/reconfigure screen in the Bespok3d app (it
+re-renders this file and restarts Moonraker for you), or edit `filaman.cfg` directly and restart
+Moonraker yourself.
 
 ### Options
 
 - `server` (required): Base URL of your FilaMan instance
-- `api_key` (recommended): FilaMan API key token (`uak.<id>.<secret>`), see
+- `api_key` (required): FilaMan API key token (`uak.<id>.<secret>`), see
   [Where to get the API key](#where-to-get-the-api-key)
 - `sync_rate` (optional): Report interval in seconds, default `5`
 - `default_density_g_cm3` (optional): fallback density, default `1.24`
@@ -50,7 +51,8 @@ default_diameter_mm: 1.75
   filament, default `True`
 - `runout_debounce` (optional): seconds the sensor must stay empty before the spool is
   released, default `1.0`
-- `filament_sensors` (optional): explicit extruder → sensor mapping, see below
+- `filament_sensors` (optional, not in the Bespok3d installer - see below): explicit
+  extruder → sensor mapping
 - `respond_to_filament_requests` (optional): answer `filament_detect.state` requests from
   the printer, default `True`
 - `repush_on_startup` (optional): re-send all assigned spools to the printer once after
@@ -152,6 +154,10 @@ later one is ignored with a warning. So an ambiguous name on a multi-extruder pr
 skipped rather than attached to the wrong toolhead.
 
 ### Manual assignment
+
+This is the one option the Bespok3d installer does not ask for (it takes a variable number of
+entries, which doesn't fit a single install field) - add it to the generated `filaman.cfg`
+yourself and restart Moonraker, or use the Bespok3d app's reconfigure screen afterwards.
 
 If the naming on your printer does not fit those rules, map the sensors yourself with
 `filament_sensors`. It takes one `extruder = sensor` line per toolhead and overrides the

@@ -1,79 +1,21 @@
 [filaman]
 server: $FILAMAN_SERVER
 api_key: $FILAMAN_API_KEY
+sync_rate: $FILAMAN_SYNC_RATE
+default_density_g_cm3: $FILAMAN_DEFAULT_DENSITY
+default_diameter_mm: $FILAMAN_DEFAULT_DIAMETER
+track_filament_sensors: $FILAMAN_TRACK_FILAMENT_SENSORS
+clear_spool_on_runout: $FILAMAN_CLEAR_SPOOL_ON_RUNOUT
+runout_debounce: $FILAMAN_RUNOUT_DEBOUNCE
+respond_to_filament_requests: $FILAMAN_RESPOND_TO_FILAMENT_REQUESTS
+repush_on_startup: $FILAMAN_REPUSH_ON_STARTUP
+repush_delay: $FILAMAN_REPUSH_DELAY
 
-### Additional optional settings - uncomment and adjust as needed. The sync_rate,
-### runout_debounce and repush_delay are in seconds, default_density_g_cm3 is in g/cm3,
-### default_diameter_mm is in mm.
-
-### ---------------------------------------------------------
-### Sync rate in seconds how often send filament usage data to the FilaMan server. Default is 5 seconds.
-
-#sync_rate: 5
-
-### ---------------------------------------------------------
-
-### ---------------------------------------------------------
-### Default values for filament properties
-
-#default_density_g_cm3: 1.24
-#default_diameter_mm: 1.75
-
-### ---------------------------------------------------------
-
-### ---------------------------------------------------------
-### Watch Klipper filament sensors and release the spool when a toolhead runs empty.
-### Set to False to turn the whole feature off.
-
-#track_filament_sensors: True
-
-### ---------------------------------------------------------
-
-### ---------------------------------------------------------
-### Release the assigned spool when a filament sensor reports empty. Only takes effect
-### while track_filament_sensors is True.
-
-#clear_spool_on_runout: True
-
-### ---------------------------------------------------------
-
-### ---------------------------------------------------------
-### Seconds a filament sensor must report empty before the spool is actually released.
-
-#runout_debounce: 1.0
-
-### ---------------------------------------------------------
-
-### ---------------------------------------------------------
-### Explicit extruder -> sensor mapping, only needed if sensor names don't match the
-### automatic detection rules (see README, "Automatic assignment"). One line per toolhead.
+### Optional: explicit extruder -> sensor mapping, only needed if your sensor names don't
+### match the automatic detection rules (see README, "Automatic assignment"). One line per
+### toolhead. Not exposed in the Bespok3d installer since it takes a variable number of
+### entries - add it here manually and reconfigure/restart Moonraker if you need it.
 
 #filament_sensors:
 #    extruder = e0_filament
 #    extruder1 = e1_filament
-
-### ---------------------------------------------------------
-
-### ---------------------------------------------------------
-### Answer the printer's filament_detect.state requests with the assigned spool for that
-### channel. Set to False to turn this off.
-
-#respond_to_filament_requests: True
-
-### ---------------------------------------------------------
-
-### ---------------------------------------------------------
-### Re-send all assigned spools to the printer once after Klipper becomes ready.
-### Set to False to turn this off.
-
-#repush_on_startup: True
-
-### ---------------------------------------------------------
-
-### ---------------------------------------------------------
-### delay when moonraker send the set filaments to the printer after boot.
-### if your printer shows the filament as "unknown" after boot, you can try to increase this value.
-
-#repush_delay: 20
-
-### ---------------------------------------------------------
