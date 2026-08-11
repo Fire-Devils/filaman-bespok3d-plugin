@@ -1,7 +1,7 @@
 {
   "name": "filaman",
   "title": "FilaMan",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": "Fire-Devils",
   "min_daemon_version": "0.10.1",
   "description": "Native Moonraker integration for FilaMan, an NFC/RFID-based filament tracking system. Tracks the active spool per extruder, converts extruded filament length to grams using the spool's material density, and reports consumption to the FilaMan backend after every print. Watches Klipper filament sensors to release a spool on runout, and restores spool assignments on Moonraker restart. Exposes a Spoolman-compatible endpoint/notification alias so existing spool-aware UIs and macros keep working unchanged.",
