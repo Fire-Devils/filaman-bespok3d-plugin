@@ -55,7 +55,7 @@
       "label": "FilaMan API key",
       "type": "text",
       "placeholder": "uak.1.xxxxxxxxxxxxxxxxxxxxx",
-      "hint": "Issued by FilaMan under Admin -> user settings -> API Keys. The Device tokens shown there are a different credential and will not work here.",
+      "hint": "Issued by FilaMan under user settings -> API Keys. The Device tokens shown there are a different credential and will not work here.",
       "required": true,
       "userEditable": true,
       "scope": "global"
@@ -140,7 +140,7 @@
       "key": "FILAMAN_REPUSH_DELAY",
       "label": "Re-push delay (seconds)",
       "type": "text",
-      "default": "10.0",
+      "default": "15.0",
       "hint": "Delay before that startup re-push. Increase if the printer still shows filament as unknown right after boot.",
       "userEditable": true,
       "scope": "global"
