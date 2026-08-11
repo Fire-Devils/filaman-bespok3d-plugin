@@ -2,9 +2,9 @@
 server: $FILAMAN_SERVER
 api_key: $FILAMAN_API_KEY
 
-### Additional optional settings - uncomment and adjust as needed. The sync_rate is in
-### seconds, default_density_g_cm3 is in g/cm3, default_diameter_mm is in mm, and
-### repush_delay is in seconds.
+### Additional optional settings - uncomment and adjust as needed. The sync_rate,
+### runout_debounce and repush_delay are in seconds, default_density_g_cm3 is in g/cm3,
+### default_diameter_mm is in mm.
 
 ### ---------------------------------------------------------
 ### Sync rate in seconds how often send filament usage data to the FilaMan server. Default is 5 seconds.
@@ -18,6 +18,55 @@ api_key: $FILAMAN_API_KEY
 
 #default_density_g_cm3: 1.24
 #default_diameter_mm: 1.75
+
+### ---------------------------------------------------------
+
+### ---------------------------------------------------------
+### Watch Klipper filament sensors and release the spool when a toolhead runs empty.
+### Set to False to turn the whole feature off.
+
+#track_filament_sensors: True
+
+### ---------------------------------------------------------
+
+### ---------------------------------------------------------
+### Release the assigned spool when a filament sensor reports empty. Only takes effect
+### while track_filament_sensors is True.
+
+#clear_spool_on_runout: True
+
+### ---------------------------------------------------------
+
+### ---------------------------------------------------------
+### Seconds a filament sensor must report empty before the spool is actually released.
+
+#runout_debounce: 1.0
+
+### ---------------------------------------------------------
+
+### ---------------------------------------------------------
+### Explicit extruder -> sensor mapping, only needed if sensor names don't match the
+### automatic detection rules (see README, "Automatic assignment"). One line per toolhead.
+
+#filament_sensors:
+#    extruder = e0_filament
+#    extruder1 = e1_filament
+
+### ---------------------------------------------------------
+
+### ---------------------------------------------------------
+### Answer the printer's filament_detect.state requests with the assigned spool for that
+### channel. Set to False to turn this off.
+
+#respond_to_filament_requests: True
+
+### ---------------------------------------------------------
+
+### ---------------------------------------------------------
+### Re-send all assigned spools to the printer once after Klipper becomes ready.
+### Set to False to turn this off.
+
+#repush_on_startup: True
 
 ### ---------------------------------------------------------
 
