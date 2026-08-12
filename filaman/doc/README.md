@@ -156,8 +156,13 @@ skipped rather than attached to the wrong toolhead.
 ### Manual assignment
 
 This is the one option the Bespok3d installer does not ask for (it takes a variable number of
-entries, which doesn't fit a single install field) - add it to the generated `filaman.cfg`
-yourself and restart Moonraker, or use the Bespok3d app's reconfigure screen afterwards.
+entries, which doesn't fit a single install field).
+
+**Do not add it to the generated `filaman.cfg`.** Bespok3d owns that file and rewrites it from
+scratch every time any setting is changed through the app, silently dropping anything you added
+by hand. Add a `[filaman]` section with just this option to your own `moonraker.conf` instead -
+Moonraker merges same-named sections across included config files, so it combines with the one
+Bespok3d generates - then restart Moonraker.
 
 If the naming on your printer does not fit those rules, map the sensors yourself with
 `filament_sensors`. It takes one `extruder = sensor` line per toolhead and overrides the

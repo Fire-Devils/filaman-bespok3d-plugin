@@ -1,7 +1,7 @@
 {
   "name": "filaman",
   "title": "FilaMan",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "author": "Fire-Devils",
   "min_daemon_version": "0.10.1",
   "description": "Native Moonraker integration for FilaMan, an NFC/RFID-based filament tracking system. Tracks the active spool per extruder, converts extruded filament length to grams using the spool's material density, and reports consumption to the FilaMan backend after every print. Watches Klipper filament sensors to release a spool on runout, and restores spool assignments on Moonraker restart. Exposes a Spoolman-compatible endpoint/notification alias so existing spool-aware UIs and macros keep working unchanged.",
@@ -13,7 +13,7 @@
   "homepage": "https://github.com/Fire-Devils/FilaMan-Moonraker-Komponente",
   "changelog": "doc/CHANGELOG.md",
   "published_at": "2026-08-11",
-  "updated_at": "2026-08-11",
+  "updated_at": "2026-08-12",
   "publisher": "PLACEHOLDER",
   "provides": [
     {
@@ -63,8 +63,8 @@
     {
       "key": "FILAMAN_SYNC_RATE",
       "label": "Sync rate (seconds)",
-      "type": "text",
-      "default": "5",
+      "type": "number",
+      "default": 5,
       "hint": "How often extruded filament length is sampled and reported to the FilaMan server.",
       "userEditable": true,
       "scope": "global"
@@ -72,8 +72,8 @@
     {
       "key": "FILAMAN_DEFAULT_DENSITY",
       "label": "Fallback filament density (g/cm3)",
-      "type": "text",
-      "default": "1.24",
+      "type": "number",
+      "default": 1.24,
       "hint": "Used to convert extruded length to weight when a spool has no density set. 1.24 is PLA.",
       "userEditable": true,
       "scope": "global"
@@ -81,8 +81,8 @@
     {
       "key": "FILAMAN_DEFAULT_DIAMETER",
       "label": "Fallback filament diameter (mm)",
-      "type": "text",
-      "default": "1.75",
+      "type": "number",
+      "default": 1.75,
       "hint": "Used to convert extruded length to weight when a spool has no diameter set.",
       "userEditable": true,
       "scope": "global"
@@ -90,60 +90,64 @@
     {
       "key": "FILAMAN_TRACK_FILAMENT_SENSORS",
       "label": "Watch filament sensors",
-      "type": "select",
-      "options": ["true", "false"],
-      "default": "true",
+      "type": "toggle",
+      "default": true,
+      "onValue": "true",
+      "offValue": "false",
       "hint": "Watch Klipper filament sensors and release the spool when a toolhead runs empty.",
       "userEditable": true,
-      "scope": "global"
+      "scope": "printer"
     },
     {
       "key": "FILAMAN_CLEAR_SPOOL_ON_RUNOUT",
       "label": "Clear spool on runout",
-      "type": "select",
-      "options": ["true", "false"],
-      "default": "true",
+      "type": "toggle",
+      "default": true,
+      "onValue": "true",
+      "offValue": "false",
       "hint": "Release the assigned spool when a filament sensor reports empty. Only takes effect while filament sensors are watched.",
       "userEditable": true,
-      "scope": "global"
+      "scope": "printer"
     },
     {
       "key": "FILAMAN_RUNOUT_DEBOUNCE",
       "label": "Runout debounce (seconds)",
-      "type": "text",
-      "default": "1.0",
+      "type": "number",
+      "default": 1.0,
       "hint": "Seconds a filament sensor must report empty before the spool is actually released.",
       "userEditable": true,
-      "scope": "global"
+      "scope": "printer"
     },
     {
       "key": "FILAMAN_RESPOND_TO_FILAMENT_REQUESTS",
       "label": "Answer printer filament requests",
-      "type": "select",
-      "options": ["true", "false"],
-      "default": "true",
+      "type": "toggle",
+      "default": true,
+      "onValue": "true",
+      "offValue": "false",
       "hint": "Answer the printer's filament_detect.state requests with the assigned spool for that channel (Snapmaker U1 and similar).",
       "userEditable": true,
-      "scope": "global"
+      "scope": "printer"
     },
     {
       "key": "FILAMAN_REPUSH_ON_STARTUP",
       "label": "Re-push spools on startup",
-      "type": "select",
-      "options": ["true", "false"],
-      "default": "true",
+      "type": "toggle",
+      "default": true,
+      "onValue": "true",
+      "offValue": "false",
       "hint": "Re-send all assigned spools to the printer once after Klipper becomes ready.",
       "userEditable": true,
-      "scope": "global"
+      "scope": "printer"
     },
     {
       "key": "FILAMAN_REPUSH_DELAY",
       "label": "Re-push delay (seconds)",
-      "type": "text",
-      "default": "15.0",
+      "type": "number",
+      "default": 15.0,
       "hint": "Delay before that startup re-push. Increase if the printer still shows filament as unknown right after boot.",
       "userEditable": true,
-      "scope": "global"
+      "scope": "printer"
     }
   ],
   "permissions": [

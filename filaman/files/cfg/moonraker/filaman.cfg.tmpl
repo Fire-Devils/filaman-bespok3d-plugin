@@ -14,8 +14,14 @@ repush_delay: $FILAMAN_REPUSH_DELAY
 ### Optional: explicit extruder -> sensor mapping, only needed if your sensor names don't
 ### match the automatic detection rules (see README, "Automatic assignment"). One line per
 ### toolhead. Not exposed in the Bespok3d installer since it takes a variable number of
-### entries - add it here manually and reconfigure/restart Moonraker if you need it.
-
-#filament_sensors:
-#    extruder = e0_filament
-#    extruder1 = e1_filament
+### entries.
+###
+### Do NOT add it here: Bespok3d owns this file and rewrites it from scratch whenever any
+### setting is changed through the app, silently dropping anything added by hand. Add a
+### [filaman] section with just this option to your own moonraker.conf instead (Moonraker
+### merges same-named sections across included config files), then restart Moonraker.
+###
+### [filaman]
+### filament_sensors:
+###     extruder = e0_filament
+###     extruder1 = e1_filament
