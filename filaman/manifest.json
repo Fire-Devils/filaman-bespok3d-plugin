@@ -14,7 +14,7 @@
   "changelog": "doc/CHANGELOG.md",
   "published_at": "2026-08-11",
   "updated_at": "2026-08-12",
-  "publisher": "PLACEHOLDER",
+  "publisher": "Manuel Weiser",
   "provides": [
     {
       "service": "filaman-service"
